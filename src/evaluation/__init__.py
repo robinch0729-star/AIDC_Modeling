@@ -1,2 +1,1 @@
-"""Evaluation metrics for gray-box model development."""
-
+"""Compatibility package; canonical code lives in aidc.workload."""

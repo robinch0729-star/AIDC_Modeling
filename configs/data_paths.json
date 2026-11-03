@@ -1,0 +1,4 @@
+{
+  "nlr": "../NLR_dataset",
+  "azure": "data/raw/azure_inference_2024_full"
+}

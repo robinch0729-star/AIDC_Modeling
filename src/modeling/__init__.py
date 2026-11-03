@@ -1,2 +1,1 @@
-"""Dataset-splitting and model-development utilities."""
-
+"""Compatibility package; canonical code lives in aidc.workload."""

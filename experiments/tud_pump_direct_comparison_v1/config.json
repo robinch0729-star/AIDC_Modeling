@@ -1,0 +1,31 @@
+{
+  "version": "tud_pump_direct_comparison_v1",
+  "scope": "Direct TUD measured IT-to-pump comparison, not cross-facility AIDC validation",
+  "source_config": "experiments/tud_loop_pump_model_v1/config.json",
+  "legacy_config": "configs/pcc_cooling_tes_candidate_v1.json",
+  "source_sha256": "67eec79a0a7f880e3940f9b7f82baaab250a15d6560c76b3a324983140335cf1",
+  "primary_scope": "Aggregate: four IT channels counted once and eight designated IT-loop pump channels counted once",
+  "proxy": "Q_coil_proxy_MWth = 1.0 * measured_IT_MWe. This is an explicit benchmark proxy, not measured heat, not the original full room heat balance, and not internal heat-recovery transfer.",
+  "proxy_mwth_per_mwe": 1.0,
+  "models": {
+    "original_fixed": "Existing pump coefficients unchanged, aggregate only: 1000*(water_pump_base_mw + water_pump_variable_mw*(Q_proxy/design_cooling_mw_th)^3). Scope/scale-transfer diagnostic, not a fair fitted-model competitor.",
+    "constant": "Training mean pump electricity; one coefficient.",
+    "cubic_fit": "a + b*(measured_IT_MW/training_mean_IT_MW)^3; two OLS coefficients; original cubic-only family, not a general cubic polynomial.",
+    "linear_fit": "a + b*(measured_IT_MW/training_mean_IT_MW); two OLS coefficients."
+  },
+  "fit_policy": "Ordinary least squares with intercept; both fitted shapes have two coefficients; training-only normalization; no clipping, outlier removal, target-based switches, tuning on evaluation errors or deployment selection.",
+  "secondary_scope": "Same two fitted families and constant baseline fitted separately to three predeclared IT-loop groups, then summed. Six coefficients versus two in aggregate fits; do not attribute aggregate/grouped differences to shape alone.",
+  "folds": [
+    {"id": "early", "fit_end_exclusive": "2025-03-13", "eval_end_exclusive": "2025-03-19"},
+    {"id": "middle", "fit_end_exclusive": "2025-03-19", "eval_end_exclusive": "2025-03-25"},
+    {"id": "late", "fit_end_exclusive": "2025-03-25", "eval_end_exclusive": "2025-04-01"}
+  ],
+  "metrics": {
+    "nmae_pct": "100 * mean(abs(prediction - measurement)) / mean(measurement) on the evaluation period. Not MAPE.",
+    "r2": "1-SSE/SST using evaluation-period measurement mean in SST; separate from training-mean constant benchmark skill.",
+    "pooled": "Concatenate the three nonoverlapping evaluation periods (456 hourly labels); calculate metrics from all rows, not unweighted period averages. No IID/significance claim."
+  },
+  "evaluation_status": "Exploratory forward-time comparison within already-inspected March 2025. No fresh untouched holdout or future forecasting claim.",
+  "unchanged": ["source workbook", "source channel mapping", "active AIDC model and configs", "previous analysis outputs", "grid/storage models"],
+  "no_active_model_change": true
+}

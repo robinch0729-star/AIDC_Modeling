@@ -1,0 +1,23 @@
+{
+  "version": "ieee33_supply_limit_sweep_v2",
+  "base_study_config": "configs/ieee33_representative_conditions_v1.json",
+  "outputs": "outputs/ieee33_supply_limit_sweep_v2",
+  "coarse_limits_mva": [35, 32.5, 30, 27.5, 25],
+  "fine_limits_mva": [30, 29, 28, 27, 26, 25],
+  "supplementary_existing_case_mva": 29.5,
+  "background_multiplier": 1.0,
+  "method": "Recompute all 1438 AC points for baseline and device-specific rated-maximum discharge traces. Since only the supply constraint changes, classify the same solved P/Q states against each requested MVA limit. Recheck saved SOC-feasible dispatch witnesses by fresh AC power flow. No new capacity sizing or scenario-specific optimal schedule is claimed.",
+  "frozen": [
+    "Modified IEEE 33-bus reference: 12.66 kV, bus-2 AIDC, source 1.04 pu, unchanged impedances and ampacities",
+    "Original AIDC profile and peak-preserved background (maximum 3.715 MW)",
+    "ESS 1 MW / 4 MWh, Q=0; TES 3 MWth / 10 MWhth; COP=5",
+    "Charge and discharge efficiencies 0.90, existing SOC and terminal restoration constraints"
+  ],
+  "limitations": [
+    "Rated-maximum discharge ignores SOC, recharge, duration and terminal restoration. Its violation hours are diagnostic residual violations, not violations of an optimized feasible schedule.",
+    "Passing the optimistic power screen alone does not establish a feasible multi-period schedule. Feasibility needs a separately audited schedule witness.",
+    "Failure is scoped to the existing active-only storage model and tested AC operating branch, not a universal proof over reconfiguration, reactive support, workload curtailment or different equipment.",
+    "The integer-MVA fine sweep does not include 29.5 MVA; the existing 29.5 MVA result is explicitly supplementary, not silently relabeled as a requested sweep point.",
+    "The 40 MVA operating reference is preserved. All altered MVA values are sensitivity assumptions, not measured transformer ratings."
+  ]
+}

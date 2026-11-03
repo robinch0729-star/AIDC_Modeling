@@ -1,0 +1,37 @@
+{
+  "version": "tud_auxiliary_model_comparison_v1",
+  "scope": "Step 2: contemporaneous hourly TUD auxiliary-power relationships; no AIDC parameter transfer or heat-reuse extension",
+  "source_workbook": "../outputs/ACS_HPC_dataset/zih-example-data.xlsx",
+  "source_sha256": "67eec79a0a7f880e3940f9b7f82baaab250a15d6560c76b3a324983140335cf1",
+  "boundary_map": "experiments/tud_measurement_boundary_v1/channel_map.json",
+  "boundary_csv": "outputs/tud_measurement_boundary_v1/boundary_groups_1h.csv",
+  "boundary_audit": "outputs/tud_measurement_boundary_v1/audit.json",
+  "train_end_exclusive": "2025-03-19 00:00:00",
+  "validation_end_exclusive": "2025-03-25 00:00:00",
+  "targets": ["rack_loop_pumps_kw", "rejection_loop_pumps_kw", "rejection_equipment_kw"],
+  "models": {
+    "constant": {"features": [], "label_ko": "일정값", "diagnostic_only": false},
+    "it_linear": {"features": ["it_mw"], "label_ko": "IT 부하", "diagnostic_only": false},
+    "it_ambient": {"features": ["it_mw", "ambient_c"], "label_ko": "IT·외기", "diagnostic_only": false},
+    "diagnostic_hp": {"features": ["it_mw", "ambient_c", "hp_power_kw"], "label_ko": "열회수 정보 추가(진단)", "diagnostic_only": true}
+  },
+  "selection": {
+    "metric": "validation_mae_kw",
+    "eligible_models": ["constant", "it_linear", "it_ambient"],
+    "tie_tolerance_kw": 1e-10,
+    "tie_break": "fewer_features",
+    "refit_after_selection": "train plus validation (March 1-24), same feature set",
+    "test_used_for_selection": false,
+    "thresholds_for_deployment": "none; no deployment or physical transfer is approved by this experiment"
+  },
+  "hp_regime_threshold_kw": 10.0,
+  "hp_regime_threshold_sensitivity_kw": [5.0, 10.0, 20.0],
+  "fit_method": "ordinary least squares with intercept; training-only centering/scaling",
+  "negative_target_policy": "keep original signed values, including RKW offsets",
+  "negative_prediction_policy": "do not clip; report counts and minima, not a deployable physical model",
+  "time_policy": "keep workbook timestamp labels and 1-hour spacing; timezone and interval-average semantics unconfirmed",
+  "uncertainty_policy": "no IID confidence claims; report daily and operating-regime errors",
+  "no_resampling": true,
+  "no_energy_integration": true,
+  "no_active_model_change": true
+}

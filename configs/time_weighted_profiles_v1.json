@@ -1,0 +1,34 @@
+{
+  "version": "time_weighted_profiles_v1",
+  "base_config": "configs/fixed_instance_profiles_v1.json",
+  "base_config_sha256": "a94f1b1ff83a9c4d60094280b42db20266f66e008b61d6a1c228d86578a682eb",
+  "reference_output_directory": "outputs/fixed_instance_profiles_v1",
+  "output_directory": "outputs/time_weighted_profiles_v1",
+  "scenarios": [
+    {
+      "name": "baseline", "label": "Original replay", "is_reference": true,
+      "weights": {"kind": "constant", "value": 1.0}
+    },
+    {
+      "name": "peak_emphasis", "label": "Peak emphasis",
+      "weights": {"kind": "daily_piecewise_linear", "points": [[0, 0.8], [10, 0.8], [14, 1.4], [20, 1.4], [24, 0.8]]}
+    },
+    {
+      "name": "peak_attenuation", "label": "Peak attenuation",
+      "weights": {"kind": "daily_piecewise_linear", "points": [[0, 1.2], [10, 1.2], [14, 0.6], [20, 0.6], [24, 1.2]]}
+    },
+    {
+      "name": "window_emphasis", "label": "Selected-window emphasis",
+      "weights": {"kind": "elapsed_piecewise_linear", "points": [[0, 1.0], [72, 1.0], [76, 1.8], [82, 1.8], [86, 1.0], [120, 1.0]]}
+    }
+  ],
+  "normalization": "Preserve each service's baseline facility-scaled total across the complete source window, not each day or minute",
+  "time_basis": "Daily profiles use source UTC hour; one-off profiles use hours elapsed from source start. Weights evaluated at minute starts.",
+  "scope": "Offline exogenous synthetic demand scenarios; not task shifting, SLO validation, or new independent measured periods",
+  "dfl_split_policy": "Group/split original contiguous windows BEFORE augmentation and normalization; never mix siblings across splits. Current full-window scenarios are not a train/test dataset.",
+  "references": [
+    {"doi": "10.1109/TSUSC.2021.3086087", "role": "Arrival-pattern and perturbation experiments, section 7.3; not this exact weighting or total-preservation formula"},
+    {"doi": "10.1016/j.apenergy.2019.05.107", "role": "Real request-trace scaling to a specified facility, section 6.2; not temporal weighting"}
+  ],
+  "research_assumptions": ["Selected control points and amplitudes are controlled sensitivity cases, not fitted Azure probability distributions", "Service-total preservation is our comparison condition", "Same total request count does not imply equal electrical energy"]
+}

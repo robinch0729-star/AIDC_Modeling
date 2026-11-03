@@ -1,0 +1,28 @@
+{
+  "version": "tud_pump_sensitivity_v1",
+  "scope": "TUD-informed chilled-water pump shape sensitivity, not cross-facility calibration or validation",
+  "source_workbook": "../outputs/ACS_HPC_dataset/zih-example-data.xlsx",
+  "source_sha256": "67eec79a0a7f880e3940f9b7f82baaab250a15d6560c76b3a324983140335cf1",
+  "prior_experiment": "tud_loop_pump_model_v1",
+  "legacy_config": "configs/pcc_cooling_tes_candidate_v1.json",
+  "baseline_profiles": "outputs/pcc_cooling_tes_candidate_v1/internal_profiles.npz",
+  "baseline_columns": "outputs/pcc_cooling_tes_candidate_v1/internal_columns.json",
+  "thermal_channel": "LZR.H01.WUE00.B29.LN",
+  "thermal_channel_unit": "kW_th",
+  "thermal_use": "Same-time diagnostic of internal heat-recovery transfer only; never total IT heat, chiller load, electric subtraction, or an AIDC input",
+  "shape_definition": "For each existing forward training period, fit every predefined loop-group's pump kW against its assigned IT MW; beta=sum(b_g*mean(IT_g))/sum(mean(pump_g)). Sort the three period values into low/central/high. These are temporal-fit sensitivities, not a confidence interval.",
+  "anchor": "AIDC mean 10-second coil thermal load; existing cubic water-pump power evaluated at this load. Same anchor in all cases; no mean/peak PCC rescaling.",
+  "transfer_assumptions": [
+    "TUD relative IT-load response is used as a hypothetical relative cooling-load response for one aggregate AIDC chilled-water pump component.",
+    "All TUD groups undergo the same proportional load change for aggregation. No best-performing loop is selected.",
+    "Dimensionless normalization does not establish equipment equivalence. Absolute TUD kW and loop temperatures are not transferred.",
+    "The affine response is a local shape sensitivity, not a universal pump curve. All support exceedances are reported; no clipping, endpoint saturation or hidden extrapolation correction.",
+    "The original pump term is replaced once; its water-loop heat is changed by the same MW. Coil load/fan/room are preserved only if new chiller load remains below its unchanged capacity.",
+    "No measured hourly TUD waveform is pasted or resampled onto Azure's five-day profile. The AIDC IT input drives every alternative."
+  ],
+  "evaluation_status": "Exploratory follow-up of the already-inspected March 2025 month. No fresh holdout, causal identification or future-input forecast.",
+  "thermal_diagnostic_models": ["assigned_it", "assigned_it_temperature", "assigned_it_temperature_heat"],
+  "grid_heads_mva": [40, 30, 29.5],
+  "unchanged": ["IT input", "fan model", "chiller COP 5 and 26 MWth capacity", "room thermal boundary", "ESS/TES ratings and efficiencies", "network topology/background load", "no heat-recovery branch in AIDC"],
+  "no_active_model_change": true
+}

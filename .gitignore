@@ -54,6 +54,7 @@ NLR_dataset/
 
 # Generated outputs and trained models
 outputs/
+figures/
 /models/
 checkpoints/
 *.pkl
@@ -66,3 +67,6 @@ checkpoints/
 papers/
 references/
 *.pdf
+
+# Local export archives (keep code checkpoints lightweight)
+*.zip

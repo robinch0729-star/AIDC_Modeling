@@ -1,0 +1,20 @@
+{
+  "version": "ieee33_representative_conditions_v1",
+  "base_integration_config": "configs/ieee33_storage_coordination_v1.json",
+  "baseline_output": "outputs/ieee33_storage_coordination_v1",
+  "outputs": "outputs/ieee33_representative_conditions_v1",
+  "head_limits_mva": [40.0, 32.0, 31.0, 30.0, 29.5, 29.0, 28.0],
+  "background_multipliers": [1.0, 1.05, 1.10, 1.20],
+  "screen_scope": "One factor at a time: head limits at original background; background multipliers at original 40 MVA head limit. Not a factorial parameter search.",
+  "selection_basis": {
+    "head_limits": "Existing no-storage upstream peak is approximately 30.96 MVA. Include the unchanged 40 MVA reference, 32/31 MVA above that peak, 30 MVA below, and 29.5/29/28 MVA toward and beyond storage power capability. Values are transparent sensitivity parameters, NOT identified transformer nameplate ratings or universal industry settings.",
+    "background": "Preserve the SimBench-derived shape, per-bus shares and P/Q ratio; multiply all background P and Q together by 1.05/1.10/1.20. These are local loading sensitivity choices, not measured demand growth predictions. Original peak-preserved 3.715 MW remains the baseline.",
+    "screening": "Replay no storage and optimistic simultaneous maximum ESS/TES discharge at every five-minute interval. The optimistic case ignores energy, SOC, recharge and terminal restoration; passing is not a feasible schedule.",
+    "detailed_cases": "After screening, retain the transparent sweep and select limited cases for full 1438-bin storage-aware PCC-cap computation, unchanged joint MILP scheduling and actual-P/Q AC replay. Do not replace the baseline."
+  },
+  "references": [
+    {"title": "Distributed Economic Dispatch in Power Networks Incorporating Data Center Flexibility", "journal": "IEEE Transactions on Sustainable Computing, 2025", "url": "https://doi.org/10.1109/TSUSC.2025.3538817", "used": "Compare flexibility strategies under the same declared network constraints; not a source for our MVA values."},
+    {"title": "Unlocking AI Data Center Interconnection Capacity Through Coordinated Grid and Data Center Flexibility", "journal": "arXiv preprint, October 2026; not peer reviewed", "url": "https://arxiv.org/abs/2610.05502", "used": "Explicit background/loading and connection-location sensitivities; retain conditions with small flexibility gains. Section 4.6 tests 90-110% loading. Our 105/120% choices and head limits are own sensitivity assumptions."}
+  ],
+  "fixed": ["Network topology, 12.66 kV, bus-2 AIDC connection, source 1.04 pu, root/non-root impedance and ampacity", "Original AIDC profile and 1438 five-minute intervals", "ESS 1 MW / 4 MWh and Q=0; TES 3 MWth / 10 MWhth", "Both charge/discharge efficiencies 0.9, COP5, initial/final SOC50%, existing SOC bounds", "Energy-minimizing perfect-foresight objective; no price, DFL, new plant dynamics or sizing optimization"]
+}

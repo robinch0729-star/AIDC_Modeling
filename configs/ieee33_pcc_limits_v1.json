@@ -1,0 +1,23 @@
+{
+  "version": "ieee33_pcc_limits_v1",
+  "decision_date": "2026-10-27",
+  "network_reference": "configs/ieee33_operating_reference_v1.json",
+  "network_roles": ["reference", "comparison"],
+  "background_source_config": "configs/ieee33_time_varying_background_v1.json",
+  "background_profiles": "outputs/ieee33_time_varying_background_v1/background_profiles_5min.csv",
+  "background_source_audit": "outputs/ieee33_time_varying_background_v1/profile_audit.json",
+  "background_scenario": "peak_preserved",
+  "background_role": "adopted_baseline_selected_window_peak_3.715MW_not_annual_peak",
+  "historical_mean_scenarios": "Retained as background stress/normalization comparisons, not the adopted baseline.",
+  "step_s": 300,
+  "expected_intervals": 1438,
+  "reactive_policy": {"mode": "fixed_facility_pf", "pf": 0.98},
+  "reactive_scope": "Grow a baseline facility at lagging PF0.98; not a PF rule for net ESS-adjusted import. Existing ESS Q=0 is retained in separate operating-point checks.",
+  "search": {"upper_mw": 50.0, "coarse_step_mw": 5.0, "tolerance_mw": 0.001},
+  "search_reason": "Retain the prior static screen's 0-50MW range and 0.001MW numerical bracket, not a new equipment rating or engineering reserve.",
+  "crosscheck_every_intervals": 120,
+  "operating_checks": ["no_storage", "existing_25_5_schedule", "rated_joint_charge", "rated_joint_discharge"],
+  "storage_config": "configs/ess_tes_pcc_scheduling_v3_eta90.json",
+  "outputs": "outputs/ieee33_pcc_limits_v1",
+  "not_claimed": ["Storage rescheduling", "OPF-based multi-customer allocation", "Robust or probabilistic guarantees", "Continuous P-Q operating envelope", "Physical hosting approval", "A new annual SimBench/IEEE33 calibration", "Forecasting, DFL or HIL"]
+}

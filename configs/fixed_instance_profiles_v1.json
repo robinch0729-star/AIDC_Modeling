@@ -1,0 +1,33 @@
+{
+  "version": "fixed_instance_profiles_v1",
+  "purpose": "Fixed equivalent deployment, synthetic demand-level scenarios; not independent observed facilities or SLO validation",
+  "deployment": {
+    "instance_counts": {"code": 4028, "conversation": 3499},
+    "request_multiplier": 1232,
+    "design_source": "outputs/it_5min_operating_baseline_v1/design.json",
+    "design_sha256": "0e1b997e79ea2fb6d28699822b22efb76804ea8d4e6a2b9acd3b9c340166d70f"
+  },
+  "inputs": {
+    "source_counts": "outputs/facility_arrival_scaling_v1/source_arrivals_1s.npz",
+    "source_metadata": "outputs/facility_arrival_scaling_v1/source_arrivals_metadata.json",
+    "m3_parameters": "outputs/r3_high_rate_benchmark/train_validation_m3_parameters.csv",
+    "residual_parameters": "outputs/r3_high_rate_benchmark/train_validation_residual_parameters.csv",
+    "baseline_directory": "outputs/it_5min_operating_baseline_v1"
+  },
+  "input_sha256": {
+    "source_counts": "f775b77f55995d153ff035c7505c7893aa5fe7e6eff056d6e9e7878ab5990dc5",
+    "m3_parameters": "eeeab0e7b6aef64975e3614b5d0666ef0f1b7d21dfab0022778af8b501d070fb",
+    "residual_parameters": "851148a03a6479450e9f6e1d4ba2f73f396a29a5c37803670c5b21ebc99395ee"
+  },
+  "scenarios": [
+    {"name": "low", "demand_multiplier": 0.8},
+    {"name": "baseline", "demand_multiplier": 1.0},
+    {"name": "high", "demand_multiplier": 1.2}
+  ],
+  "arrival_seed": 20261006,
+  "residual_seed": 20261006,
+  "residual_burn_in_s": 120,
+  "baseline_power_tolerance_mw": 1e-9,
+  "output_directory": "outputs/fixed_instance_profiles_v1",
+  "dfl_split_policy": "Not a training dataset yet. Group by original contiguous source window BEFORE augmentation; seeds and demand factors are not independent observed days. Historical deployment sizing used the entire source period."
+}

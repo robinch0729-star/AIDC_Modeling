@@ -1,1 +1,1 @@
-"""Utilities for cataloging and processing the NLR GenAI power dataset."""
+"""Compatibility package; canonical code lives in aidc.workload."""

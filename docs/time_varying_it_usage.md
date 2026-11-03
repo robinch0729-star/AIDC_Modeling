@@ -13,11 +13,11 @@
 
 | 파일 | 역할 |
 |---|---|
-| `src/aidc_facility/arrival_trace.py` | 제한된 HTTP byte range로 같은 날짜의 요청 표본 취득, 출처/hash 기록, 재집계 검증 |
-| `src/aidc_facility/time_varying_it.py` | 요청 분배·지원범위 검사·연속 R3·노드 합산·경계 ramp 진단 |
+| `src/aidc/workload/arrival_trace.py` | 제한된 HTTP byte range로 같은 날짜의 요청 표본 취득, 출처/hash 기록, 재집계 검증 |
+| `src/aidc/workload/time_varying_it.py` | 요청 분배·지원범위 검사·연속 R3·노드 합산·경계 ramp 진단 |
 | `scripts/fetch_inference_traffic_sample.py` | 최초 공개자료 취득 CLI; 인터넷 접근 필요 |
 | `scripts/run_time_varying_it.py` | 저장된 원자료 검증 후 고정수요 B와 시간가변수요 C 실행 |
-| `tests/test_arrival_trace.py`, `tests/test_time_varying_it.py` | 자료 집계·요청 보존·상태 지속·경계 탐지 등 단위 테스트 |
+| `tests/workload/test_arrival_trace.py`, `tests/workload/test_time_varying_it.py` | 자료 집계·요청 보존·상태 지속·경계 탐지 등 단위 테스트 |
 
 ## 실행
 
@@ -31,8 +31,8 @@ Set-Location D:\DC_modeling\aidc-dfl-doe-research
 # cached sample의 SHA256 및 원자료 재집계를 검사하고 실행
 & D:\DC_modeling\NLR_dataset\.venv\Scripts\python.exe scripts/run_time_varying_it.py
 
-# 전체 테스트
-& D:\DC_modeling\NLR_dataset\.venv\Scripts\python.exe -m pytest tests -q
+# NLR 분석 환경의 테스트 (계통 테스트는 별도 grid 환경)
+& D:\DC_modeling\NLR_dataset\.venv\Scripts\python.exe -m pytest tests --ignore=tests/grid -q
 ```
 
 - 새 실험은 `--output-dir outputs/새_실험명`으로 분리하여 기존 결과 보존.

@@ -1,16 +1,12 @@
-"""Audit the full official Azure trace download; no model/scaling changes."""
-import argparse
-from pathlib import Path
-import sys
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from aidc_facility.azure_trace_audit import run_audit
+"""Compatibility entry point for experiments/azure_long_trace_audit_v1/audit_azure_long_trace.py."""
+from aidc.common.experiment_runner import load_experiment_module, run_experiment
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, default=ROOT / "data/raw/azure_inference_2024_full")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/azure_long_trace_audit_v1")
-    parser.add_argument("--chunksize", type=int, default=250_000)
-    args = parser.parse_args()
-    run_audit(args.raw_dir, args.output_dir, args.chunksize)
+    run_experiment("audit_azure_long_trace")
+else:
+    _implementation = load_experiment_module("audit_azure_long_trace")
+    globals().update({name: value for name, value in vars(_implementation).items()
+                      if not name.startswith("__")})
+
+    def __getattr__(name):
+        return getattr(_implementation, name)

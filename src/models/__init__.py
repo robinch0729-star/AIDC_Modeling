@@ -1,2 +1,1 @@
-"""Physics-interpretable gray-box model structures."""
-
+"""Compatibility package; canonical code lives in aidc.workload."""

@@ -1,0 +1,55 @@
+{
+  "version": "tud_loop_pump_model_v1",
+  "scope": "Exploratory loop-group IT/temperature explanation of TUD IT cooling pumps only; no AIDC model transfer",
+  "source_workbook": "../outputs/ACS_HPC_dataset/zih-example-data.xlsx",
+  "source_sha256": "67eec79a0a7f880e3940f9b7f82baaab250a15d6560c76b3a324983140335cf1",
+  "prior_experiment": "tud_auxiliary_model_comparison_v1",
+  "mapping_evidence": {
+    "source": "../outputs/ACS_HPC_review_20261026/sources/backend__src__it_zauber_digital_twin__agents_zih__ZIHsim__src__ZIHsim.jl",
+    "temperature_input_lines": "843-846",
+    "it_connections_lines": "848-851",
+    "dlr_split_assumption_lines": "893-894",
+    "channel_groups_source": "../outputs/ACS_HPC_review_20261026/sources/backend__src__it_zauber_digital_twin__agents_zih__infrastructure_agent__infrastructure_agent.py",
+    "channel_groups_lines": "123-135",
+    "interpretation": "Source-model topology evidence; not proof of measured per-loop heat balance. Do not import source fitted coefficients."
+  },
+  "groups": {
+    "dlr": {
+      "label_ko": "DLR: KKR01+04",
+      "it_columns": ["LZR.DLR.Racks-AK.HPC-Wirkleistung"],
+      "pump_columns": ["LZR.E64.ABG10.B83.W", "LZR.E69.ABG03.B83.W", "LZR.E64.ABG13.B83.W", "LZR.E69.ABG04.B83.W"],
+      "temperature_columns": {"t01_c": "LZR.K21.KKR01.B08", "t04_c": "LZR.K21.KKR04.B08"},
+      "note": "Two loops grouped. DLR IT is counted once. No 0.497/0.503 split is assumed."
+    },
+    "capella": {
+      "label_ko": "Capella: KKR02",
+      "it_columns": ["LZR.capella.Racks-E12.Wirkleistung"],
+      "pump_columns": ["LZR.E64.ABG11.B83.W", "LZR.E69.ABG01.B83.W"],
+      "temperature_columns": {"t02_c": "LZR.K21.KKR02.B08"}
+    },
+    "alpha_barnard": {
+      "label_ko": "Alpha+Barnard: KKR03",
+      "it_columns": ["LZR.alpha.Racks.HPC-Wirkleistung", "LZR.barnard.Racks-E12.Wirkleistung"],
+      "pump_columns": ["LZR.E64.ABG12.B83.W", "LZR.E69.ABG02.B83.W"],
+      "temperature_columns": {"t03_c": "LZR.K21.KKR03.B08"}
+    }
+  },
+  "models": {
+    "constant": {"label_ko": "일정값", "feature_rule": "none"},
+    "total_it": {"label_ko": "전체 IT 부하", "feature_rule": "total"},
+    "assigned_it": {"label_ko": "담당 IT 부하", "feature_rule": "assigned"},
+    "assigned_it_temperature": {"label_ko": "담당 IT+회로온도", "feature_rule": "assigned_temperature"}
+  },
+  "folds": [
+    {"id": "early", "fit_end_exclusive": "2025-03-13", "eval_end_exclusive": "2025-03-19", "label": "fit 1-12 / evaluate 13-18"},
+    {"id": "middle", "fit_end_exclusive": "2025-03-19", "eval_end_exclusive": "2025-03-25", "label": "fit 1-18 / evaluate 19-24"},
+    {"id": "late", "fit_end_exclusive": "2025-03-25", "eval_end_exclusive": "2025-04-01", "label": "fit 1-24 / evaluate 25-31"}
+  ],
+  "selection": "No deployed winner. Compare all four predeclared structures and consistency across folds. No test-driven feature search.",
+  "evaluation_status": "All March periods were inspected in preceding work. Forward-time fits avoid direct target leakage, but this is exploratory follow-up, not an untouched confirmatory holdout.",
+  "fit_method": "OLS with intercept, training-only centering/scaling; no coefficient constraints or clipping",
+  "quality_policy": "Keep all rows and signed readings; report zero/negative channels and extrapolation; no inferred on/off from target as predictor",
+  "temperature_policy": "Simultaneous observed B08 loop-temperature covariates; not independently known future inputs, not AIDC setpoints, not causal control effects",
+  "time_policy": "Original hourly labels; timezone/interval semantics unconfirmed; no resampling or energy integration",
+  "no_active_model_change": true
+}

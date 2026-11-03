@@ -1,0 +1,27 @@
+{
+  "version": "ieee33_storage_coordination_v1",
+  "network_reference": "configs/ieee33_operating_reference_v1.json",
+  "network_role": "reference",
+  "background_profiles": "outputs/ieee33_time_varying_background_v1/background_profiles_5min.csv",
+  "background_scenario": "peak_preserved",
+  "historical_limits": "outputs/ieee33_pcc_limits_v1/reference_limits_5min.csv",
+  "storage_config": "configs/ess_tes_pcc_scheduling_v3_eta90.json",
+  "step_s": 300,
+  "expected_intervals": 1438,
+  "ess_reactive_power_mvar": 0.0,
+  "facility_lagging_pf": 0.98,
+  "search": {"upper_mw": 50.0, "coarse_step_mw": 5.0, "tolerance_mw": 0.001},
+  "numerical_margin_mw": 0.001,
+  "q_fractions": [0.0, 0.5, 1.0],
+  "crosscheck_every_intervals": 120,
+  "outputs": "outputs/ieee33_storage_coordination_v1",
+  "scope": [
+    "Existing reference network and original five-day facility profile only; comparison reinforcement and new workload scenarios are not rerun.",
+    "Facility excluding ESS retains lagging PF0.98, including the TES-induced cooling-electricity change. ESS P ports are PCC-referred and Q=0.",
+    "Q upper envelope respects TES power and chiller headroom but ignores SOC, intentionally overbounding dispatch-reachable Q.",
+    "Candidate cap searched at upper Q and audited over a finite P/Q mesh. This is not a proof of continuous rectangular feasibility or a full P-Q DOE.",
+    "Every optimized five-minute operating point must pass actual-P/Q AC power flow before the result is accepted.",
+    "Keep energy-minimizing objective, perfect foresight, original storage settings and endpoint SOC. No new tariff, DFL, HIL, rolling control, robust uncertainty or thermal dynamics.",
+    "The 40MVA head supply constraint remains a research assumption, not a verified transformer rating. Numerical margin is not an engineering or forecast-uncertainty reserve."
+  ]
+}

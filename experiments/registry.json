@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "description": "Versioned study implementations; original configs and outputs remain at project root. Version suffixes organize historical studies and do not redefine model versions.",
+  "experiments": {
+    "verify_ieee33_storage_coordination_v1": {
+      "study": "ieee33_storage_coordination_v1",
+      "path": "experiments/ieee33_storage_coordination_v1/verify.py",
+      "legacy_script": "scripts/verify_ieee33_storage_coordination_v1.py"
+    },
+    "report_ieee33_storage_coordination_v1": {
+      "study": "ieee33_storage_coordination_v1",
+      "path": "experiments/ieee33_storage_coordination_v1/report.py",
+      "legacy_script": "scripts/report_ieee33_storage_coordination_v1.py"
+    },
+    "run_ieee33_storage_coordination_v1": {
+      "study": "ieee33_storage_coordination_v1",
+      "path": "experiments/ieee33_storage_coordination_v1/run.py",
+      "legacy_script": "scripts/run_ieee33_storage_coordination_v1.py"
+    },
+    "dispatch_ieee33_storage_coordination_v1": {
+      "study": "ieee33_storage_coordination_v1",
+      "path": "experiments/ieee33_storage_coordination_v1/dispatch.py",
+      "legacy_script": "scripts/dispatch_ieee33_storage_coordination_v1.py"
+    },
+    "run_time_weighted_profiles_v1": {
+      "study": "time_weighted_profiles_v1",
+      "path": "experiments/time_weighted_profiles_v1/run.py",
+      "legacy_script": "scripts/run_time_weighted_profiles_v1.py"
+    },
+    "verify_time_weighted_profiles_v1": {
+      "study": "time_weighted_profiles_v1",
+      "path": "experiments/time_weighted_profiles_v1/verify.py",
+      "legacy_script": "scripts/verify_time_weighted_profiles_v1.py"
+    },
+    "run_fixed_instance_profiles_v1": {
+      "study": "fixed_instance_profiles_v1",
+      "path": "experiments/fixed_instance_profiles_v1/run.py",
+      "legacy_script": "scripts/run_fixed_instance_profiles_v1.py"
+    },
+    "run_ieee33_pcc_limits_v1": {
+      "study": "ieee33_pcc_limits_v1",
+      "path": "experiments/ieee33_pcc_limits_v1/run.py",
+      "legacy_script": "scripts/run_ieee33_pcc_limits_v1.py"
+    },
+    "report_ieee33_pcc_limits_v1": {
+      "study": "ieee33_pcc_limits_v1",
+      "path": "experiments/ieee33_pcc_limits_v1/report.py",
+      "legacy_script": "scripts/report_ieee33_pcc_limits_v1.py"
+    },
+    "assess_ieee33_time_varying_background_v1": {
+      "study": "ieee33_time_varying_background_v1",
+      "path": "src/aidc/grid/time_varying.py",
+      "module": "aidc.grid.time_varying",
+      "legacy_script": "scripts/assess_ieee33_time_varying_background_v1.py"
+    },
+    "audit_azure_long_trace": {
+      "study": "azure_long_trace_audit_v1",
+      "path": "experiments/azure_long_trace_audit_v1/audit_azure_long_trace.py",
+      "legacy_script": "scripts/audit_azure_long_trace.py",
+      "pre_migration_sha256": "7a883937241d11c0cbdc8b4e0299aab1f878305d5c089e484ddc6c7ead927c92"
+    },
+    "build_pcc_temperature_report": {
+      "study": "pcc_temperature_conditions_v1",
+      "path": "experiments/pcc_temperature_conditions_v1/build_pcc_temperature_report.py",
+      "legacy_script": "scripts/build_pcc_temperature_report.py",
+      "pre_migration_sha256": "a9b2180dcd9dd424c4aa9325ab46c3845d0a388292d075895a7ce6e884f185eb"
+    },
+    "check_pcc_temperature_conditions": {
+      "study": "pcc_temperature_conditions_v1",
+      "path": "experiments/pcc_temperature_conditions_v1/check_pcc_temperature_conditions.py",
+      "legacy_script": "scripts/check_pcc_temperature_conditions.py",
+      "pre_migration_sha256": "92836c209788840fa565732db986915309d820af6173ab0a8cb509e3c1f9fe70"
+    },
+    "ess_tes_4mwh_report": {
+      "study": "ess_tes_pcc_scheduling_v2_4mwh",
+      "path": "experiments/ess_tes_pcc_scheduling_v2_4mwh/ess_tes_4mwh_report.py",
+      "legacy_script": "scripts/ess_tes_4mwh_report.py",
+      "pre_migration_sha256": "822670d494486d6ef9047a3551e25882e654bc5653cd7111f0d9ff301138ee90"
+    },
+    "fetch_azure_long_trace": {
+      "study": "azure_long_trace_audit_v1",
+      "path": "experiments/azure_long_trace_audit_v1/fetch_azure_long_trace.py",
+      "legacy_script": "scripts/fetch_azure_long_trace.py",
+      "pre_migration_sha256": "57633b32e5ec0646fd6f3d63363ec0402bdd086cc243b82f2237043660a09c35"
+    },
+    "fetch_inference_traffic_sample": {
+      "study": "azure_trace_sample_v1",
+      "path": "experiments/azure_trace_sample_v1/fetch_inference_traffic_sample.py",
+      "legacy_script": "scripts/fetch_inference_traffic_sample.py",
+      "pre_migration_sha256": "18dc592f586b689a742028801ed2770d2c5234389f1e85151a2930fd86705fbb"
+    },
+    "generate_final_it_profiles": {
+      "study": "final_it_profile_generator_v1",
+      "path": "experiments/final_it_profile_generator_v1/generate_final_it_profiles.py",
+      "legacy_script": "scripts/generate_final_it_profiles.py",
+      "pre_migration_sha256": "5147426cbdea1b7c140c33bdb89da1b6c4da0666f62e2b086009489c61404de3"
+    },
+    "plot_v9_followup_latest": {
+      "study": "ess_tes_pcc_scheduling_v3_eta90",
+      "path": "experiments/ess_tes_pcc_scheduling_v3_eta90/plot_v9_followup_latest.py",
+      "legacy_script": "scripts/plot_v9_followup_latest.py",
+      "pre_migration_sha256": "33c16f1fdfea16ad75a7182608608efd249ac7849b72be21b6b01f4956553739"
+    },
+    "report_distribution_connection_v1": {
+      "study": "grid_connection_screen_v1",
+      "path": "experiments/grid_connection_screen_v1/report_distribution_connection_v1.py",
+      "legacy_script": "scripts/report_distribution_connection_v1.py",
+      "pre_migration_sha256": "d86ee986e4104261aeebc90e34b5caef37e86ccd10bbed870e2ea7ff2035966f"
+    },
+    "report_ieee33_1266kv_v1": {
+      "study": "ieee33_1266kv_screen_v1",
+      "path": "experiments/ieee33_1266kv_screen_v1/report_ieee33_1266kv_v1.py",
+      "legacy_script": "scripts/report_ieee33_1266kv_v1.py",
+      "pre_migration_sha256": "fad2b77785a47dd4d4deb041484c865cc558f7da8484b58b3eb0aae72b0c338c"
+    },
+    "report_ieee33_reinforcement_v1": {
+      "study": "ieee33_reinforcement_v1",
+      "path": "experiments/ieee33_reinforcement_v1/report_ieee33_reinforcement_v1.py",
+      "legacy_script": "scripts/report_ieee33_reinforcement_v1.py",
+      "pre_migration_sha256": "e604b1b89611bf792ba50cb6fc169b26ac57dd56e3893c4769b943dc5e1e6dc9"
+    },
+    "report_ieee33_time_varying_background_v1": {
+      "study": "ieee33_time_varying_background_v1",
+      "path": "experiments/ieee33_time_varying_background_v1/report_ieee33_time_varying_background_v1.py",
+      "legacy_script": "scripts/report_ieee33_time_varying_background_v1.py",
+      "pre_migration_sha256": "c0d3f911960bf60bab6f913ee0e8104499c21447bdb1e0586768c92e7b8a13e9"
+    },
+    "report_modified_ieee33_v1": {
+      "study": "modified_ieee33_candidate_v1",
+      "path": "experiments/modified_ieee33_candidate_v1/report_modified_ieee33_v1.py",
+      "legacy_script": "scripts/report_modified_ieee33_v1.py",
+      "pre_migration_sha256": "cf2e8e8a313e9dfee00afd744fb61e69275c7b870e1eb6d18208f2e33f592ea0"
+    },
+    "run_carryover_parameter_audit": {
+      "study": "carryover_parameter_audit_v1",
+      "path": "experiments/carryover_parameter_audit_v1/run_carryover_parameter_audit.py",
+      "legacy_script": "scripts/run_carryover_parameter_audit.py",
+      "pre_migration_sha256": "dc81ae7fbe3e879721caa0b7eac723232a4c4a0ec809c2713e26df8ac107d1ae"
+    },
+    "run_carryover_replay": {
+      "study": "carryover_replay_v1",
+      "path": "experiments/carryover_replay_v1/run_carryover_replay.py",
+      "legacy_script": "scripts/run_carryover_replay.py",
+      "pre_migration_sha256": "37cbf014fdeda20c8743b439555eb17be41e7fba26c69ce0ccbf7d3b2d8cbbd6"
+    },
+    "run_carryover_revision_evidence": {
+      "study": "carryover_revision_evidence_v1",
+      "path": "experiments/carryover_revision_evidence_v1/run_carryover_revision_evidence.py",
+      "legacy_script": "scripts/run_carryover_revision_evidence.py",
+      "pre_migration_sha256": "730597c9b6139fbcb0a6f97a9a612c79396bb824e85414d2c96a0d8de98d47b9"
+    },
+    "run_carryover_scope_diagnostic": {
+      "study": "carryover_scope_diagnostic_v1",
+      "path": "experiments/carryover_scope_diagnostic_v1/run_carryover_scope_diagnostic.py",
+      "legacy_script": "scripts/run_carryover_scope_diagnostic.py",
+      "pre_migration_sha256": "502b233d8c0f78f416d3b0347d61fb26b710b3b1cde381bd63c1174355cafb83"
+    },
+    "run_dynamic_identifiability": {
+      "study": "dynamic_identifiability_v1",
+      "path": "experiments/dynamic_identifiability_v1/run_dynamic_identifiability.py",
+      "legacy_script": "scripts/run_dynamic_identifiability.py",
+      "pre_migration_sha256": "d9db3ee6ed8b70eae53d7e1727c04e4f7b7d0ffb1e207ed119173015869b30c2"
+    },
+    "run_ess_tes_4mwh": {
+      "study": "ess_tes_pcc_scheduling_v2_4mwh",
+      "path": "experiments/ess_tes_pcc_scheduling_v2_4mwh/run_ess_tes_4mwh.py",
+      "legacy_script": "scripts/run_ess_tes_4mwh.py",
+      "pre_migration_sha256": "220d2dcb3ff8d9eca7ae26c380ac26a0b723c94dd230fc5e6823c21bd7b5a0c6"
+    },
+    "run_ess_tes_eta90": {
+      "study": "ess_tes_pcc_scheduling_v3_eta90",
+      "path": "experiments/ess_tes_pcc_scheduling_v3_eta90/run_ess_tes_eta90.py",
+      "legacy_script": "scripts/run_ess_tes_eta90.py",
+      "pre_migration_sha256": "76af3fd4f3d407a253df7e0dd4d2be26dcd8f2bf25e40654a43aa17220470cae"
+    },
+    "run_ess_tes_pcc_scheduling": {
+      "study": "ess_tes_pcc_scheduling_v1",
+      "path": "experiments/ess_tes_pcc_scheduling_v1/run_ess_tes_pcc_scheduling.py",
+      "legacy_script": "scripts/run_ess_tes_pcc_scheduling.py",
+      "pre_migration_sha256": "97c501306353a2b342acfe4399bc9ad26ab44a601cf8084d52982392856608cc"
+    },
+    "run_facility_arrival_scaling": {
+      "study": "facility_arrival_scaling_v1",
+      "path": "experiments/facility_arrival_scaling_v1/run_facility_arrival_scaling.py",
+      "legacy_script": "scripts/run_facility_arrival_scaling.py",
+      "pre_migration_sha256": "5357679249ba467c200ec2b8ac4a2bfc1e2bd668badbe0d5b0c5cf970004aa43"
+    },
+    "run_heterogeneous_equivalent_facility": {
+      "study": "heterogeneous_equivalent_facility_v1",
+      "path": "experiments/heterogeneous_equivalent_facility_v1/run_heterogeneous_equivalent_facility.py",
+      "legacy_script": "scripts/run_heterogeneous_equivalent_facility.py",
+      "pre_migration_sha256": "008a281101704fbdb72b99e7aec6d78dbcefe46ede90c1b9f53d09a1022bdc07"
+    },
+    "run_it_operating_baseline": {
+      "study": "it_5min_operating_baseline_v1",
+      "path": "experiments/it_5min_operating_baseline_v1/run_it_operating_baseline.py",
+      "legacy_script": "scripts/run_it_operating_baseline.py",
+      "pre_migration_sha256": "15149c5cf27cb4682b471efda76cbdeb9d5ab47bdfec235a8c3de2ec0c8fd1e9"
+    },
+    "run_it_pcc_boundary_audit": {
+      "study": "it_pcc_boundary_audit_v1",
+      "path": "experiments/it_pcc_boundary_audit_v1/run_it_pcc_boundary_audit.py",
+      "legacy_script": "scripts/run_it_pcc_boundary_audit.py",
+      "pre_migration_sha256": "99a9e1818ba45ed78e62c1ab7819a9815e0b288180fa615885e2661b4342030e"
+    },
+    "run_m123_prompt_dataset_diagnostic": {
+      "study": "m123_prompt_dataset_diagnostic_v1",
+      "path": "experiments/m123_prompt_dataset_diagnostic_v1/run_m123_prompt_dataset_diagnostic.py",
+      "legacy_script": "scripts/run_m123_prompt_dataset_diagnostic.py",
+      "pre_migration_sha256": "93cf03d6b1030d73f8cf5359b0b80e699aeea8fe51b82df150cba665353cd0d8"
+    },
+    "run_nlr_bottom_up_facility": {
+      "study": "nlr_bottom_up_facility_v1",
+      "path": "experiments/nlr_bottom_up_facility_v1/run_nlr_bottom_up_facility.py",
+      "legacy_script": "scripts/run_nlr_bottom_up_facility.py",
+      "pre_migration_sha256": "caf6ac008d9f69f99df31564a14a6b5f2ee73283bb273dc587b6ef253d22ed9f"
+    },
+    "run_nlr_processing_diagnostic": {
+      "study": "nlr_processing_diagnostic_v1",
+      "path": "experiments/nlr_processing_diagnostic_v1/run_nlr_processing_diagnostic.py",
+      "legacy_script": "scripts/run_nlr_processing_diagnostic.py",
+      "pre_migration_sha256": "5459508f6d2bce09368d975b45dd8c857ed5dd86426aa4230ebaa7467314e26b"
+    },
+    "run_nlr_transition_audit": {
+      "study": "it_transition_diagnosis_v1",
+      "path": "experiments/it_transition_diagnosis_v1/run_nlr_transition_audit.py",
+      "legacy_script": "scripts/run_nlr_transition_audit.py",
+      "pre_migration_sha256": "20916cedbf6d911c33ef71ec1fa21e629f79efb46afb7e968fc3a1cb223a4664"
+    },
+    "run_pcc_capacity_cop_review": {
+      "study": "pcc_capacity_cop_review_v1",
+      "path": "experiments/pcc_capacity_cop_review_v1/run_pcc_capacity_cop_review.py",
+      "legacy_script": "scripts/run_pcc_capacity_cop_review.py",
+      "pre_migration_sha256": "863c2ef9240a39d2402c9bc7186a6285bbee16a95daee923842624375920ee29"
+    },
+    "run_pcc_cooling_tes_candidate": {
+      "study": "pcc_cooling_tes_candidate_v1",
+      "path": "experiments/pcc_cooling_tes_candidate_v1/run_pcc_cooling_tes_candidate.py",
+      "legacy_script": "scripts/run_pcc_cooling_tes_candidate.py",
+      "pre_migration_sha256": "6f2054e3a962b1b2eae5d1563c87543f0a6e23a15f4fdaf9ca2a3f285b27aa04"
+    },
+    "run_pcc_tes_operating_candidate": {
+      "study": "pcc_tes_operating_candidate_v1",
+      "path": "experiments/pcc_tes_operating_candidate_v1/run_pcc_tes_operating_candidate.py",
+      "legacy_script": "scripts/run_pcc_tes_operating_candidate.py",
+      "pre_migration_sha256": "84593cfcd1c18a761d96956af69b23fb0a000b361f8f7215299b45c9af73c387"
+    },
+    "run_r3_high_rate_benchmark": {
+      "study": "r3_high_rate_benchmark_v1",
+      "path": "experiments/r3_high_rate_benchmark_v1/run_r3_high_rate_benchmark.py",
+      "legacy_script": "scripts/run_r3_high_rate_benchmark.py",
+      "pre_migration_sha256": "3788885b8aade3fbbc1d1e2e31201bbb35cf7b5d4fbe0bda85f66813833c156b"
+    },
+    "run_residual_diagnostics": {
+      "study": "residual_diagnostics_v1",
+      "path": "experiments/residual_diagnostics_v1/run_residual_diagnostics.py",
+      "legacy_script": "scripts/run_residual_diagnostics.py",
+      "pre_migration_sha256": "85586ff467fbcd4b8f74e43d73df441c36791bb0d615633c0a4014a1872ec968"
+    },
+    "run_residual_es_vs": {
+      "study": "residual_es_vs_v1",
+      "path": "experiments/residual_es_vs_v1/run_residual_es_vs.py",
+      "legacy_script": "scripts/run_residual_es_vs.py",
+      "pre_migration_sha256": "7974c8e1de29bc672cefe5f39200cc92de266c1a62a8312a93e1b57ed580094b"
+    },
+    "run_residual_fluctuation_validation": {
+      "study": "residual_fluctuation_validation_v1",
+      "path": "experiments/residual_fluctuation_validation_v1/run_residual_fluctuation_validation.py",
+      "legacy_script": "scripts/run_residual_fluctuation_validation.py",
+      "pre_migration_sha256": "b84a04293fdf22af27e069f84d27b91c752c3e3e35c864cd8079415245e41c01"
+    },
+    "run_residual_model_comparison": {
+      "study": "residual_model_comparison_v1",
+      "path": "experiments/residual_model_comparison_v1/run_residual_model_comparison.py",
+      "legacy_script": "scripts/run_residual_model_comparison.py",
+      "pre_migration_sha256": "ac06b1e6865f5440e98dbec1031962dfa90bcf6a03d4390d85b01120ff699ad1"
+    },
+    "run_residual_model_selection": {
+      "study": "residual_model_selection_v1",
+      "path": "experiments/residual_model_selection_v1/run_residual_model_selection.py",
+      "legacy_script": "scripts/run_residual_model_selection.py",
+      "pre_migration_sha256": "4b6f6fc45aa1e6451bc9f2ae268b5c0d3c3249e2817671c5f6805bc9e68c073a"
+    },
+    "run_steady_state_comparison": {
+      "study": "steady_state_comparison_v1",
+      "path": "experiments/steady_state_comparison_v1/run_steady_state_comparison.py",
+      "legacy_script": "scripts/run_steady_state_comparison.py",
+      "pre_migration_sha256": "cb48f45b379c5f7ff16bfdfc49934fe80192b0626b75926ed450e1043e636fb6"
+    },
+    "run_tes_flexibility_assessment": {
+      "study": "tes_flexibility_assessment_v1",
+      "path": "experiments/tes_flexibility_assessment_v1/run_tes_flexibility_assessment.py",
+      "legacy_script": "scripts/run_tes_flexibility_assessment.py",
+      "pre_migration_sha256": "287903ca3c9b6c909120f86df203997fc97b3932aed00b8d4ad163c7ae4f2351"
+    },
+    "run_tes_pcc_scheduling": {
+      "study": "tes_pcc_scheduling_v1",
+      "path": "experiments/tes_pcc_scheduling_v1/run_tes_pcc_scheduling.py",
+      "legacy_script": "scripts/run_tes_pcc_scheduling.py",
+      "pre_migration_sha256": "f00f68090103420f5050f6e20f97808f2f75647cfcef5926b1a9a09b810d80b4"
+    },
+    "run_time_varying_it": {
+      "study": "time_varying_it_v1",
+      "path": "experiments/time_varying_it_v1/run_time_varying_it.py",
+      "legacy_script": "scripts/run_time_varying_it.py",
+      "pre_migration_sha256": "71823658ad8758200f7c268fbb8fea43bd4d68ef5b800b64eb2c921bff46090b"
+    },
+    "run_traffic_bin_diagnostic": {
+      "study": "it_transition_diagnosis_v1",
+      "path": "experiments/it_transition_diagnosis_v1/run_traffic_bin_diagnostic.py",
+      "legacy_script": "scripts/run_traffic_bin_diagnostic.py",
+      "pre_migration_sha256": "d05ede848017f837a7775cf3ae78114e84c81d4aeb4dd02b7db90a5c9c50cfc8"
+    },
+    "run_workload_aggregation_v2": {
+      "study": "workload_aggregation_v2",
+      "path": "experiments/workload_aggregation_v2/run_workload_aggregation_v2.py",
+      "legacy_script": "scripts/run_workload_aggregation_v2.py",
+      "pre_migration_sha256": "fec25df7387b30adabfdff3951d0f4d581226762437ddbbdbf6a8b2dc32160be"
+    },
+    "run_workload_aggregation": {
+      "study": "workload_aggregation_v1",
+      "path": "experiments/workload_aggregation_v1/run_workload_aggregation.py",
+      "legacy_script": "scripts/run_workload_aggregation.py",
+      "pre_migration_sha256": "8076118b0ac65d1e3ae82551be49e9ae319f7845f044bb85a0343a3fd4c6c711"
+    },
+    "screen_grid_connection_v1": {
+      "study": "grid_connection_screen_v1",
+      "path": "experiments/grid_connection_screen_v1/screen_grid_connection_v1.py",
+      "legacy_script": "scripts/screen_grid_connection_v1.py",
+      "pre_migration_sha256": "e7f25e35dbd4736dbdf49d747baf84ca29d0111a56e63783134b2059ed8cc058"
+    },
+    "screen_ieee33_1266kv_v1": {
+      "study": "ieee33_1266kv_screen_v1",
+      "path": "src/aidc/grid/native.py",
+      "module": "aidc.grid.native",
+      "legacy_script": "scripts/screen_ieee33_1266kv_v1.py"
+    },
+    "screen_ieee33_reinforcement_v1": {
+      "study": "ieee33_reinforcement_v1",
+      "path": "src/aidc/grid/reinforcement.py",
+      "module": "aidc.grid.reinforcement",
+      "legacy_script": "scripts/screen_ieee33_reinforcement_v1.py"
+    },
+    "screen_modified_ieee33_v1": {
+      "study": "modified_ieee33_candidate_v1",
+      "path": "src/aidc/grid/core.py",
+      "module": "aidc.grid.core",
+      "legacy_script": "scripts/screen_modified_ieee33_v1.py"
+    },
+    "summarize_azure_long_trace": {
+      "study": "azure_long_trace_audit_v1",
+      "path": "experiments/azure_long_trace_audit_v1/summarize_azure_long_trace.py",
+      "legacy_script": "scripts/summarize_azure_long_trace.py",
+      "pre_migration_sha256": "52958e6cc6b642b0028460bc3fb72b8ce011e77f82bbf3fed54dbad80cbfa3f9"
+    },
+    "summarize_it_transition_diagnosis": {
+      "study": "it_transition_diagnosis_v1",
+      "path": "experiments/it_transition_diagnosis_v1/summarize_it_transition_diagnosis.py",
+      "legacy_script": "scripts/summarize_it_transition_diagnosis.py",
+      "pre_migration_sha256": "2c8fd7b45e18bac7c5293cbe22a852c8630b7248b4787a30c9ac0d0d6f757fcf"
+    },
+    "verify_azure_long_trace_audit": {
+      "study": "azure_long_trace_audit_v1",
+      "path": "experiments/azure_long_trace_audit_v1/verify_azure_long_trace_audit.py",
+      "legacy_script": "scripts/verify_azure_long_trace_audit.py",
+      "pre_migration_sha256": "ebed17d963c330baac072c710fdb318f0a015df98d722c4539413954e09f9fa3"
+    },
+    "verify_carryover_revision_evidence": {
+      "study": "carryover_revision_evidence_v1",
+      "path": "experiments/carryover_revision_evidence_v1/verify_carryover_revision_evidence.py",
+      "legacy_script": "scripts/verify_carryover_revision_evidence.py",
+      "pre_migration_sha256": "769a18cec0bb71933cc8a68ed0bdc87074f0e6334325149d77391774c21c0b5c"
+    },
+    "verify_carryover_scope_diagnostic": {
+      "study": "carryover_scope_diagnostic_v1",
+      "path": "experiments/carryover_scope_diagnostic_v1/verify_carryover_scope_diagnostic.py",
+      "legacy_script": "scripts/verify_carryover_scope_diagnostic.py",
+      "pre_migration_sha256": "3e334541b527eed0ff441053e476aa7325deae62692d3ae6cd6dfd7b621ea0a6"
+    },
+    "verify_facility_arrival_scaling": {
+      "study": "facility_arrival_scaling_v1",
+      "path": "experiments/facility_arrival_scaling_v1/verify_facility_arrival_scaling.py",
+      "legacy_script": "scripts/verify_facility_arrival_scaling.py",
+      "pre_migration_sha256": "b272a5be3db998b23668d269ebafd3706d38115eb46ebca85a2f5667c4f9e86f"
+    },
+    "verify_it_operating_baseline": {
+      "study": "it_5min_operating_baseline_v1",
+      "path": "experiments/it_5min_operating_baseline_v1/verify_it_operating_baseline.py",
+      "legacy_script": "scripts/verify_it_operating_baseline.py",
+      "pre_migration_sha256": "dfe0d8a48059e2343719b66ddcaccd0e8a677878cdcdabfc5e6c36c7a9204fd4"
+    },
+    "verify_nlr_processing_diagnostic": {
+      "study": "nlr_processing_diagnostic_v1",
+      "path": "experiments/nlr_processing_diagnostic_v1/verify_nlr_processing_diagnostic.py",
+      "legacy_script": "scripts/verify_nlr_processing_diagnostic.py",
+      "pre_migration_sha256": "d77c681f55e4c982d25213aaae84ef575d101b593774233c341685b67603a8cf"
+    },
+    "report_ieee33_representative_conditions_v1": {
+      "study": "ieee33_representative_conditions_v1",
+      "path": "experiments/ieee33_representative_conditions_v1/report.py"
+    },
+    "verify_ieee33_representative_conditions_v1": {
+      "study": "ieee33_representative_conditions_v1",
+      "path": "experiments/ieee33_representative_conditions_v1/verify_screen.py"
+    },
+    "detail_ieee33_representative_conditions_v1": {
+      "study": "ieee33_representative_conditions_v1",
+      "path": "experiments/ieee33_representative_conditions_v1/detail.py"
+    },
+    "run_ieee33_representative_conditions_v1": {
+      "study": "ieee33_representative_conditions_v1",
+      "path": "experiments/ieee33_representative_conditions_v1/study.py"
+    },
+    "verify_pcc_cooling_tes_candidate": {
+      "study": "pcc_cooling_tes_candidate_v1",
+      "path": "experiments/pcc_cooling_tes_candidate_v1/verify_pcc_cooling_tes_candidate.py",
+      "legacy_script": "scripts/verify_pcc_cooling_tes_candidate.py",
+      "pre_migration_sha256": "fef1378f336d929fe76c64143aa7d388be1633db2fd20721699b47bfe0013512"
+    }
+  }
+}

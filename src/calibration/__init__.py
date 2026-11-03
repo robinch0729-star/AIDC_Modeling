@@ -1,2 +1,1 @@
-"""Parameter-estimation workflows for gray-box models."""
-
+"""Compatibility package; canonical code lives in aidc.workload."""
