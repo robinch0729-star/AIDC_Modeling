@@ -12,9 +12,16 @@ import math
 import numpy as np
 import pandas as pd
 
+from aidc.facility import cooling_literature
+
 
 def validate(c):
     e,r,p,t = (c[k] for k in ('electrical','room','plant','tes'))
+    model = p.get('equipment_model', 'legacy_cubic')
+    if model == 'literature_v1':
+        cooling_literature.validate_literature_plant(p)
+    elif model != 'legacy_cubic':
+        raise ValueError(f'Unknown cooling equipment model: {model}')
     for v in (e['ups_efficiency'],e['transformer_efficiency'],t['hx_effectiveness'],t['pump_efficiency']):
         if not 0 < v <= 1: raise ValueError('Efficiency must be in (0,1]')
     for v in (r['effective_capacity_mwh_per_k'],p['cop'],p['chiller_capacity_mw_th'],
@@ -98,6 +105,8 @@ def tank_step(temp, requested_net, dt_h, t, qloop_without_tes, chiller_max):
 
 
 def equipment_aux(qcoil,p):
+    if p.get('equipment_model') == 'literature_v1':
+        return cooling_literature.equipment_aux(qcoil,p)
     ratio=max(qcoil,0.)/p['design_cooling_mw_th']
     return (p['fan_base_mw']+p['fan_variable_mw']*ratio**3,
             p['water_pump_base_mw']+p['water_pump_variable_mw']*ratio**3)
@@ -129,20 +138,31 @@ def dispatch_command(time_h,total_h,temp,c):
     return d['discharge_command_mw_th'] if discharge_window else 0.
 
 
-def simulate(it_mw, c, with_tes=False, commands=None):
-    """IT samples are interval-mean inputs at internal_step_s, never rescaled."""
+def simulate(it_mw, c, with_tes=False, commands=None, ambient_c=None):
+    """IT samples are interval-mean inputs at internal_step_s, never rescaled.
+
+    Optional ambient_c is a scalar or one value per internal interval. It acts
+    only through the room envelope UA term: constant COP/tower proxy models do
+    not become weather-dependent performance maps when ambient is supplied.
+    """
     validate(c); it=np.asarray(it_mw,float)
     if it.ndim!=1 or len(it)==0 or not np.isfinite(it).all() or np.any(it<0):
         raise ValueError('Nonnegative finite IT time series required')
     if commands is not None and len(commands)!=len(it): raise ValueError('Command length mismatch')
     e,r,p,t=(c[k] for k in ('electrical','room','plant','tes'))
+    ambient = np.asarray(r['ambient_c'] if ambient_c is None else ambient_c, dtype=float)
+    if ambient.ndim == 0:
+        ambient = np.full(len(it),float(ambient))
+    if ambient.shape != it.shape or not np.isfinite(ambient).all():
+        raise ValueError('Ambient must be finite scalar or match the IT interval count')
     h=c['internal_step_s']/3600; room=r['initial_c']; tank=t['initial_c']; cap=tank_capacity(t)
     rows=[]
     for k,pit in enumerate(it):
+        outside = float(ambient[k])
         ups=pit*(1/e['ups_efficiency']-1)
         heat0=pit+ups*e['ups_heat_to_room_fraction']+e['auxiliary_mw']
         feedback=r['effective_capacity_mwh_per_k']/(r['tracking_time_s']/3600)*(room-r['setpoint_c'])
-        desired=monotonic_root(lambda q:q-heat0-equipment_aux(q,p)[0]-r['ua_mw_per_k']*(r['ambient_c']-room)-feedback,
+        desired=monotonic_root(lambda q:q-heat0-equipment_aux(q,p)[0]-r['ua_mw_per_k']*(outside-room)-feedback,
                                r['coil_capacity_mw_th'])
         _,water_guess=equipment_aux(desired,p)
         requested=float(commands[k]) if commands is not None else dispatch_command(k*h,len(it)*h,tank,c)
@@ -163,7 +183,7 @@ def simulate(it_mw, c, with_tes=False, commands=None):
         downstream=pit+ups+e['auxiliary_mw']+cooling
         transformer=downstream*(1/e['transformer_efficiency']-1)
         pcc=downstream+transformer
-        end_room,env=affine_thermal_step(room,r['ambient_c'],heat0+fan-qcoil,
+        end_room,env=affine_thermal_step(room,outside,heat0+fan-qcoil,
                                        r['effective_capacity_mwh_per_k'],r['ua_mw_per_k'],h)
         energy0=cap*(t['reference_warm_c']-tank); energy1=cap*(t['reference_warm_c']-ts['end'])
         rows.append({
@@ -185,6 +205,8 @@ def simulate(it_mw, c, with_tes=False, commands=None):
             'room_balance_mwh_th':r['effective_capacity_mwh_per_k']*(end_room-room)-(heat0+fan+env-qcoil)*h,
             'tank_balance_mwh_th':(energy1-energy0)-(-net-ts['leak'])*h if with_tes else 0.
         })
+        if ambient_c is not None or p.get('equipment_model') == 'literature_v1':
+            rows[-1]['ambient_c'] = outside
         room=end_room; tank=ts['end']
     return pd.DataFrame(rows)
 

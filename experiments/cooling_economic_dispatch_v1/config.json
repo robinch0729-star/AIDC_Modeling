@@ -1,0 +1,22 @@
+{
+  "experiment": "cooling_economic_dispatch_v1",
+  "heads_mva": [40, 32.5, 32],
+  "solver_time_limit_seconds": 180,
+  "storage": "ESS and TES both available in every policy, including minimum-energy comparator",
+  "tariff": "Mainland KEPCO general (B/을), high-voltage A, option III, May 2026 energy charge only, no flexibility payment. Not an invoice.",
+  "wear": {
+    "chemistry_proxy": "stationary LFP, pack-only; linear average cycling expense, not a measured Korean marginal replacement price",
+    "pack_usd_per_dc_kwh": 70,
+    "krw_per_usd": 1400,
+    "fx_policy": "Fixed research assumption for all USD-denominated costs across scenarios; independent of workload dates and the KEPCO tariff calendar.",
+    "lifetime_dc_discharge_efc": 4200,
+    "discharge_ac_efficiency_from_model": true,
+    "excluded": "calendar aging, non-pack capex, salvage, variable depth dependence"
+  },
+  "references": {
+    "pack": "https://about.bnef.com/insights/clean-transport/new-record-lows-for-battery-prices/",
+    "life_table_4_2": "https://www.energy.gov/sites/default/files/2022-09/2022%20Grid%20Energy%20Storage%20Technology%20Cost%20and%20Performance%20Assessment.pdf",
+    "tariff_table": "https://www.ice.go.kr/upload/people/na/bbs_1656/2025/11/eb415349116a398231afa18b853d3308.pdf",
+    "general_tariff_reform_from_june": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156755866"
+  }
+}

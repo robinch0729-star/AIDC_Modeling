@@ -1,0 +1,6 @@
+{
+  "basis": "linear_cost_per_ac_discharged_kwh",
+  "usd_per_discharged_kwh": 0.015,
+  "source": "Elias and Daowd (2026), Scientific Reports, Eq. (5): 15 USD/MWh of discharged energy",
+  "source_url": "https://www.nature.com/articles/s41598-026-73831-x#Equ5"
+}

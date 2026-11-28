@@ -1,0 +1,194 @@
+{
+  "version": "cooling_operating_sensitivity_v1",
+  "base_config": "configs/pcc_cooling_literature_v1.json",
+  "output_dir": "outputs/cooling_operating_sensitivity_v1",
+  "expected_intervals": 1438,
+  "storage_config": "configs/ess_tes_pcc_scheduling_v3_eta90.json",
+  "tes_config": "configs/pcc_tes_operating_candidate_v1.json",
+  "baseline_case_id": "baseline",
+  "episode": {
+    "duration_h": 1,
+    "initial_soc": 0.5
+  },
+  "purpose": "Controlled sensitivity of literature-based cooling assumptions; facility model regeneration and conditional TES discharge/recovery only. No new AC-grid or MILP result.",
+  "scope_notes": [
+    "Water deltaT cases alter an aggregate heat-to-flow design/operating assumption. They are not validated adjustments available on the same installed coil, pump or chiller hardware.",
+    "CHW supply 7.222 C is only a reference. New deltaT is not mapped into legacy TES supply/return temperatures; these mixed-tank fields remain inactive.",
+    "The active energy-based TES retains 3 MWth / 10 MWhth and auxiliary coefficient 0.01 for controlled comparison. Identical physical tank volume, heat-exchanger performance, water flow and temperature-window feasibility have not been established across cases.",
+    "These selected source case values are not confidence limits, universal engineering ranges or an optimized plant design. No adverse percentage ranges were invented."
+  ],
+  "cases": [
+    {
+      "id": "baseline",
+      "label": "Reference assumptions",
+      "label_ko": "현재 문헌 기준",
+      "overrides": {},
+      "source_ids": [
+        "PL13",
+        "PL46"
+      ],
+      "classification": "unchanged_literature_scenario"
+    },
+    {
+      "id": "chw_dt16f",
+      "label": "CHW deltaT 8.89 K",
+      "label_ko": "냉수 온도차 8.89 K",
+      "overrides": {
+        "plant": {
+          "literature": {
+            "chw_pump": {
+              "delta_t_k": 8.88888888888889
+            }
+          }
+        }
+      },
+      "source_ids": [
+        "PL48"
+      ],
+      "classification": "isolated_literature_design_input_sensitivity",
+      "note": "Only CHW deltaT changes from 10F to16F. Does not reproduce Trane's full low-flow design or validate existing coil/pump hardware capability."
+    },
+    {
+      "id": "cw_dt15f",
+      "label": "CW deltaT 8.33 K",
+      "label_ko": "냉각수 온도차 8.33 K",
+      "overrides": {
+        "plant": {
+          "literature": {
+            "condenser_pump": {
+              "delta_t_k": 8.333333333333334
+            }
+          }
+        }
+      },
+      "source_ids": [
+        "PL48"
+      ],
+      "classification": "isolated_literature_design_input_sensitivity",
+      "note": "Only condenser-water deltaT changes10F to15F. Hold head,efficiencies,COP,tower coefficient for causal separation within reduced model, not an identified equipment response."
+    },
+    {
+      "id": "both_water_dt",
+      "label": "Both water deltaT changes",
+      "label_ko": "두 수회로 온도차 변경",
+      "overrides": {
+        "plant": {
+          "literature": {
+            "chw_pump": {
+              "delta_t_k": 8.88888888888889
+            },
+            "condenser_pump": {
+              "delta_t_k": 8.333333333333334
+            }
+          }
+        }
+      },
+      "source_ids": [
+        "PL48"
+      ],
+      "classification": "paired_literature_design_input_sensitivity",
+      "note": "Combination of the two water deltaT inputs; not an optimized or site-validated design, and not reproduction of source's annual savings."
+    },
+    {
+      "id": "cop555",
+      "label": "COP 5.55",
+      "label_ko": "냉동기 COP 5.55",
+      "overrides": {
+        "plant": {
+          "cop": 5.55
+        }
+      },
+      "source_ids": [
+        "PL46"
+      ],
+      "classification": "literature_case_parameter_substitution",
+      "note": "Historical DC Pro reference uses5.55 for centrifugal chillers<300tons. Used only as alternative constant-COP assumption, not a modern26MW plant efficiency guarantee."
+    }
+  ],
+  "references": [
+    {
+      "id": "PL46",
+      "number": 46,
+      "title": "DC Pro v3.0 Calculation Reference Manual (2014)",
+      "path": "D:/DC_modeling/outputs/literature_review_example/paper_list/[46] DC Pro v3.0 Calculation Reference Manual (2014).pdf",
+      "url": "https://datacenters.lbl.gov/sites/default/files/DC%20Pro%20v3.0%20Calculation%20Reference%20Manual_2014-07-28_0.pdf",
+      "pages_pdf": [
+        85,
+        86,
+        87
+      ],
+      "used": "AppendixD pp2-4. Air deltaT options5/10/15/20F; single fan1500cfm/kW; chillerCOP5.55; CHW/CWdeltaT10F, heads75/65ft and efficiency values.",
+      "limitations": "Historical reference simulation, not universal ranges or manufacturer data for this AIDC."
+    },
+    {
+      "id": "PL48",
+      "number": 48,
+      "title": "Chilled-Water Systems - Air Conditioning Clinic (2021)",
+      "path": "D:/DC_modeling/outputs/literature_review_example/paper_list/[48] Chilled-Water Systems - Air Conditioning Clinic (2021).pdf",
+      "url": "https://www.trane.com/content/dam/Trane/Commercial/global/north-america/en/documents/TRG-TRC016-EN_01292021.pdf",
+      "pages_pdf": [
+        78,
+        79,
+        80
+      ],
+      "pages_printed": [
+        72,
+        73,
+        74
+      ],
+      "used": "Low-flow design example:CHWdeltaT16F and CWdeltaT15F versus10F. Explicitly not claimed a permitted operating range on unchanged installed hardware.",
+      "limitations": "Original whole-system example also changes leaving-water temperature/equipment. We isolate the stated deltaT inputs only; fixedhead/efficiency/COP and cooling sufficiency are model assumptions."
+    },
+    {
+      "id": "PL13",
+      "number": 13,
+      "title": "Integrated management of workloads and energy system for data centers",
+      "path": "D:/DC_modeling/outputs/literature_review_example/paper_list/[13] Integrated_management_of_workloads_and_energy_system_for_data_centers.pdf",
+      "pages_pdf": [
+        9
+      ],
+      "used": "Table1 electric chillerCOP5; baseline retained from prior provenance.",
+      "limitations": "Sourcecase2095kWchiller; notmanufacturerverification of26MW aggregate."
+    }
+  ],
+  "held_fixed": [
+    "NLR-Azure IT input and instance allocation",
+    "Room thermal model,24Csetpoint,30Cambient,UPS/transformerlosses",
+    "26MWth chiller,25MWth referencecooling,30MWth coil",
+    "Fan reference airflow,SFP,cubicpartloadcurve andairdeltaT",
+    "CHW/CWpumpheads and hydraulic/motorefficiencies",
+    "Tower electricity proxy0.015",
+    "ESS1MW/4MWh andTES3MWth/10MWhth,eta0.9/0.9,initialSOC0.5",
+    "TESpump0.01MWe/MWth andstandbyloss",
+    "Existing network/testbed configurations untouched"
+  ],
+  "deferred": [
+    {
+      "item": "Fan air deltaT sensitivity",
+      "reason": "Current kernel recomputes fan reference airflow and power when deltaT changes. This changes the reference design rather than operating the same fan. A separate actual/reference airflow formulation is required before studying fixed-hardware deltaT variation."
+    },
+    {
+      "item": "Pump head and efficiency ranges",
+      "reason": "Examined source gives nominal point values, not supported uncertainty ranges. No arbitrarypercentage variation."
+    },
+    {
+      "item": "Chiller temperature/partload performance",
+      "reason": "No validated performance map for the hypothetical plant. COPsubstitution is nottemperature-response calibration."
+    },
+    {
+      "item": "Cooling tower fan curve",
+      "reason": "Retainedproxy explicit; absentperformancecurveinputs. NotvalidatedbyTUD."
+    },
+    {
+      "item": "Grid limit and ESS-TES optimal scheduling",
+      "reason": "This experiment establishesfacility-level sensitivityfirst; priorgridresults arenotautomaticallytransferredtochangedcases."
+    }
+  ],
+  "tud_follow_up": {
+    "prior_audit": "outputs/tud_pump_assumption_audit_v1/summary.json",
+    "usage": "Prior measuredIT/pump/contextaudit motivates checking sensitivity of simplifiedcoolingassumptions. No new rawTUDread,no fitting,no coefficienttransfer,no useofNMAEasparameterbounds.",
+    "why_not_direct": "Warm-waterHPC versus modeledchilled-waterCRAHtopology, differingmeasurementboundaries and missing hydraulic/coiloperatinginformation.",
+    "supported_claim": "Measuredresponse differs by circuit/period; testassumptionsandreportlimits.",
+    "unsupported_claim": "TUD validatesabsoluteAIDCcooling/PCCpower, providesuniversalparameterbounds, orcalibratesthisplant."
+  }
+}

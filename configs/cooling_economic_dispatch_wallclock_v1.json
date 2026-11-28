@@ -1,0 +1,11 @@
+{
+  "version": "cooling_economic_dispatch_wallclock_v1",
+  "economic_config": "experiments/cooling_economic_dispatch_v1/config.json",
+  "heads_mva": [32, 32.5, 40],
+  "clock_policy": "Each source UTC hour and minute is assigned, without conversion, to the simulated Korean local clock on the weekday-preserving date 104 weeks later. Original UTC timestamps remain separate provenance keys; these are not Korean measured timestamps.",
+  "fixed_physics": "Same 1,438 chronological workload, facility and background rows. Previously aligned SimBench source wall-clock rows are retained. Source chronology, storage parameters, voltage and thermal constraints and conservative PCC caps do not change.",
+  "primary_cases": ["nominal", "energy_reference"],
+  "optional_sensitivity": ["no_wear"],
+  "baseline": "Optimal minimum-import-energy feasible schedule repriced using the new tariff calendar and nominal wear; not the no-storage demand.",
+  "service": "No export or flexibility payments. Same May energy-only tariff and ESS wear assumptions as the parent experiment."
+}

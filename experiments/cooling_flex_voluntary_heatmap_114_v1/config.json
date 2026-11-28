@@ -1,0 +1,38 @@
+{
+  "baseline_dir": "outputs/cooling_peak_potential_flex_v1/validated/head_32/economic_no_external_floor",
+  "reference_heatmap_dir": "outputs/cooling_flex_heatmap_14_20_v1",
+  "upstream_limit_mva": 32,
+  "request_date_kst": "2026-05-14",
+  "notice_timestamp_kst": "2026-05-13T13:30:00+09:00",
+  "start_hours": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "reward_levels_krw_per_kwh": [
+    0,
+    20,
+    30,
+    114,
+    150
+  ],
+  "maximum_service_mw": 1,
+  "duration_hours": 1,
+  "effective_external_billing_floor_mw": 0,
+  "demand_rate_krw_per_kw_month": 9810,
+  "discharge_wear_krw_per_kwh": 21,
+  "time_limit_s": 240,
+  "nonparticipation_tolerance_krw": 0.02,
+  "scope": "30 independent continuously divisible firm-service decisions. Choose q in [0,1] MW, maintained in each of twelve five-minute delivery bins; reward only q times 1 hour, not overdelivery. Frozen full-cost baseline and previous day 13:30 notice are identical to the earlier forced-delivery heatmap. No IT curtailment, no export, ESS Q=0, same physical caps and terminal SOC 50%. Net profit is reward minus incremental full-horizon energy, ESS discharge wear and conditional monthly demand charge. Minimize q among monetary ties; retain unchanged baseline for nonpositive profit within numerical tolerance. F=0 and perfect post-notice forecasts remain research assumptions, not an actual full-month electricity bill.",
+  "compensation_reference": {
+    "source": "UKPN Willesden Grid, Long-Term Utilisation, 2025; accepted bid (research price reference, not a Korean settlement tariff)",
+    "gbp_per_mwh": 60,
+    "assumed_krw_per_gbp": 1900,
+    "reference_krw_per_kwh": 114,
+    "url": "https://d1lf1oz5vvdb9r.cloudfront.net/app/uploads/2024/10/Flexibility-Post-Tender-Report-Collated_V1.7.xlsx",
+    "notice_scope": "Previous day 13:30 notice retained as a separate experimental condition; no claim that the long-term price and day-ahead notice are one identical market product."
+  }
+}

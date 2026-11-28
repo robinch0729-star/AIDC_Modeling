@@ -1,0 +1,11 @@
+{
+  "baselines": "outputs/cooling_economic_dispatch_wallclock_v1",
+  "tariff_module": "experiments/cooling_economic_dispatch_wallclock_v1/tariff.py",
+  "clock_policy": "Retain the 2024 Azure UTC provenance; use its hour/minute on the 104-week shifted Korean tariff calendar without a 9-hour addition.",
+  "event_head_mva": 32,
+  "event_bins": 12,
+  "cases": [[32, 0.5], [32, 0.25], [32, 0.75], [40, 0.5], [32.5, 0.5]],
+  "time_limit_s": 180,
+  "settlement": "Firm additional reduction in EVERY 5-minute bin relative to each head's own nominal no-payment economic schedule; cap credit at the requested reduction. No payment in the MILP.",
+  "selection": "Earliest one-hour window within 1e-10 MVA of the minimum mean upstream apparent-power headroom in the new 32 MVA economic baseline. Same window across all cases."
+}

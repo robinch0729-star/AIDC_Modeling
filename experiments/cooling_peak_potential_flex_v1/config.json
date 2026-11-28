@@ -1,0 +1,11 @@
+{
+  "upstream_limits_mva": [40, 32.5, 32],
+  "effective_external_billing_floor_mw": 0,
+  "demand_rate_krw_per_kw_month": 9810,
+  "discharge_wear_krw_per_kwh": 21,
+  "event_source": "outputs/cooling_flex_wear21_v1/event.json",
+  "request_mw": 0.5,
+  "time_limit_s": 240,
+  "peak_tolerance_mw": 0.0000001,
+  "scope": "Five-day, perfect-foresight potential assessment. No IT curtailment, no export, ESS Q=0. Technical minimax uses all complete civil 15-minute blocks; economic baseline uses the frozen eligible tariff blocks and no external billing floor. Floor zero is NOT an actual KEPCO contract. Monthly basic charge is counted once alongside five-day energy and wear; no whole-month invoice or annual saving claim. Event is retained from earlier experiment for comparability, not reselected as current tightest hour."
+}

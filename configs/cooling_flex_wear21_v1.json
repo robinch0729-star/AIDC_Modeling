@@ -1,0 +1,12 @@
+{
+  "baselines": "outputs/cooling_economic_dispatch_wear21_v1",
+  "tariff_module": "experiments/cooling_economic_dispatch_wallclock_v1/tariff.py",
+  "event_head_mva": 32,
+  "event_bins": 12,
+  "cases": [[32, 0.5]],
+  "wear_krw_per_ac_discharged_kwh": 21,
+  "krw_per_usd": 1400,
+  "time_limit_s": 180,
+  "selection": "Rank consecutive 12-bin windows of the frozen nominal schedule by average 32 MVA minus AC head apparent power; use the earliest within 1e-10 MVA of the minimum.",
+  "settlement": "At least 0.5 MW below frozen nominal PCC import in each 5-minute interval; credit capped at 0.5 MW per interval. No service payment in the objective. Compare full-horizon electricity and discharge-only wear costs."
+}

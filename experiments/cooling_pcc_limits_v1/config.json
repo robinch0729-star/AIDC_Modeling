@@ -1,0 +1,30 @@
+{
+  "version": "cooling_pcc_limits_v1",
+  "baseline_dir": "outputs/cooling_operating_sensitivity_v1/baseline",
+  "network_reference": "configs/ieee33_operating_reference_v1.json",
+  "background_profiles": "outputs/ieee33_time_varying_background_v1/background_profiles_5min.csv",
+  "background_scenario": "peak_preserved",
+  "output_dir": "outputs/cooling_pcc_limits_v1",
+  "head_limits_mva": [40.0, 32.5, 30.0, 29.5],
+  "expected_intervals": 1438,
+  "step_s": 300,
+  "facility_lagging_pf": 0.98,
+  "ess_reactive_power_mvar": 0.0,
+  "search": {"upper_mw": 50.0, "coarse_step_mw": 5.0, "tolerance_mw": 0.001},
+  "numerical_margin_mw": 0.001,
+  "q_fractions": [0.0, 0.5, 1.0],
+  "scope": [
+    "Recompute conditional PCC import limits for the unchanged literature cooling baseline. Four alternative cooling assumptions are not adopted or rerun.",
+    "Keep Modified IEEE 33-bus, bus 2, 12.66 kV, source 1.04 pu, existing reinforcement, voltage 0.95-1.05 pu and background peak 3.715 MW unchanged.",
+    "Reuse existing supply-limit scenarios 40,32.5,30,29.5 MVA as declared research conditions, not verified transformer nameplate ratings.",
+    "Q=P_facility_after_TES*tan(acos(0.98)); ESS has Q=0. Do not impose fixed PF on net PCC import after battery charging/discharging.",
+    "For ESS-only use fixed per-interval facility Q. For future joint scheduling use the upper feasible instantaneous facility Q considering TES thermal ports and 10-second thermal extrema inside each five-minute interval.",
+    "The upper-Q cap is a conservative candidate with a finite P/Q mesh audit, not a proof of a continuous P-Q envelope or a feasible multi-period storage schedule.",
+    "The 0.001 MW deduction is numerical margin only, not an engineering or uncertainty reserve.",
+    "No new MILP scheduling, economics, DFL, reactive service, equipment resizing, grid reinforcement or TUD coefficient fitting.",
+    "Future scheduling must explicitly enforce the exported TES port limits, SOC and restoration constraints, then replay actual P/Q in AC power flow. A scalar PCC cap alone does not enforce thermal/SOC constraints."
+  ],
+  "tud_role": "Indirect: prior TUD audit motivated transparent checking of cooling assumptions. No TUD measurements or fitted coefficients enter this grid calculation.",
+  "prior_grid_results": "outputs/cooling_literature_v1/grid",
+  "change_from_prior_grid": "Separate cap-only deliverable and use within-bin 10-second thermal extrema rather than five-minute mean chiller heat when bounding TES charging/discharging. No claimed new Q-control model."
+}

@@ -1,0 +1,9 @@
+{
+  "baseline": "outputs/cooling_economic_dispatch_v1/head_32/nominal",
+  "cap_dir": "outputs/cooling_storage_boundary_v1/caps/head_32",
+  "head_limit_mva": 32.0, "event_bins": 12, "request_mw": 0.5,
+  "baseline_expected_krw": 296250603.4215716,
+  "selection": "Minimum mean of (32 MVA - baseline actual head apparent power) across all contiguous 12-bin windows; earliest tie within 1e-10 MVA; no wrap or scenario reselection.",
+  "settlement": "Firm per-bin additional net PCC import reduction against the frozen nominal economic schedule. Credit is capped at the contracted MW each bin; no export or availability payment. Only a fully delivered request is priced.",
+  "scope": "Perfect foresight and advance notice for the whole horizon; both charging ahead and restoration afterwards allowed under original limits and terminal SOC. Mainland May 2026 energy charge only, existing ESS wear rate, no activation revenues in objective; not an actual market price."
+}

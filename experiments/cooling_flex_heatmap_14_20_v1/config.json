@@ -1,0 +1,15 @@
+{
+  "baseline_dir": "outputs/cooling_peak_potential_flex_v1/validated/head_32/economic_no_external_floor",
+  "original_event_source": "outputs/cooling_flex_wear21_v1/event.json",
+  "upstream_limit_mva": 32,
+  "request_date_kst": "2026-05-14",
+  "notice_timestamp_kst": "2026-05-13T13:30:00+09:00",
+  "start_hours": [14, 15, 16, 17, 18, 19],
+  "request_levels_mw": [0.25, 0.5, 0.75, 1.0],
+  "duration_hours": 1,
+  "effective_external_billing_floor_mw": 0,
+  "demand_rate_krw_per_kw_month": 9810,
+  "discharge_wear_krw_per_kwh": 21,
+  "time_limit_s": 240,
+  "scope": "24 independent firm per-five-minute reduction requests against one archived full-cost economic baseline. Notification at day-before 13:30; executed ESS/TES ports and energy states before notification frozen. Post-notice load and prices known perfectly. Same physical PCC caps, no IT curtailment, no export, ESS Q=0, terminal SOC 50%. F=0 is a conditional billing-floor assumption, not an actual customer contract. Five-day energy/wear plus one conditional monthly demand charge; not a whole-month invoice. No service reward included."
+}

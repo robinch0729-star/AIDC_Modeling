@@ -1,0 +1,13 @@
+{
+  "baseline_dir": "outputs/cooling_peak_potential_flex_v1/validated/head_32/economic_no_external_floor",
+  "original_event_source": "outputs/cooling_flex_wear21_v1/event.json",
+  "upstream_limit_mva": 32,
+  "event_start_kst": "2026-05-14T14:00:00+09:00",
+  "event_end_kst": "2026-05-14T15:00:00+09:00",
+  "request_mw": 0.5,
+  "effective_external_billing_floor_mw": 0,
+  "demand_rate_krw_per_kw_month": 9810,
+  "discharge_wear_krw_per_kwh": 21,
+  "time_limit_s": 240,
+  "scope": "One fixed representative afternoon event on the original May 14 simulated date; not selected as the tightest hour. Frozen full-cost no-service baseline, perfect foresight, full five-day reoptimization with initial/terminal SOC 50%, no IT curtailment, no export, ESS Q=0. Zero external billing floor is a conditional peak-potential assumption, not a verified contract. Monthly basic charge counted once alongside five-day energy and wear, not a whole-month invoice. Forced delivery, no reward or voluntary participation optimization."
+}

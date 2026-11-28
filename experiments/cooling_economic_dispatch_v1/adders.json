@@ -1,0 +1,8 @@
+{
+  "rates_krw_per_kwh": {"climate_environment": 9.0, "fuel_cost_adjustment": 5.0},
+  "scope": "Optional second optimization, all variable kWh charges before tax; no demand charge. The prior energy-only results are retained separately.",
+  "sources": {
+    "fuel_q2_2026_kepco": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2573",
+    "climate_environment_keei": "https://kesis.keei.re.kr/pdfOpen.es?bid=0018&list_no=2526&seq=1"
+  }
+}

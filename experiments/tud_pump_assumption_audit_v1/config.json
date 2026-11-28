@@ -1,0 +1,46 @@
+{
+  "version": "tud_pump_assumption_audit_v1",
+  "scope": "Exploratory behavioral audit of constant versus load-proportional pump assumptions within TUD; no AIDC coefficient transfer or hydraulic-law validation",
+  "source_workbook": "../outputs/ACS_HPC_dataset/zih-example-data.xlsx",
+  "source_sha256": "67eec79a0a7f880e3940f9b7f82baaab250a15d6560c76b3a324983140335cf1",
+  "group_mapping_config": "experiments/tud_loop_pump_model_v1/config.json",
+  "channel_map": "experiments/tud_measurement_boundary_v1/channel_map.json",
+  "prior_group_data": "outputs/tud_loop_pump_model_v1/analysis_data.csv",
+  "prior_heat_data": "outputs/tud_pump_sensitivity_v1/tud_analysis_data.csv",
+  "thermal_channel": "LZR.H01.WUE00.B29.LN",
+  "thermal_unit": "kW_th",
+  "thermal_role": "Contemporaneous internal heat-recovery transfer context only; not total IT heat, chiller load, or predictor of the two candidate models",
+  "models": {
+    "constant": "P_hat(t) = mean_train(P)",
+    "proportional": "P_hat(t) = mean_train(P) * IT(t) / mean_train(IT)"
+  },
+  "normalization": "Arithmetic means of preceding reference-period samples. Empirical scale normalization, not equipment rating. Exponents and intercept structures are fixed; no regression, exponent search or tuning to evaluation targets.",
+  "folds": [
+    {"id": "early", "reference_end_exclusive": "2025-03-13", "evaluation_end_exclusive": "2025-03-19"},
+    {"id": "middle", "reference_end_exclusive": "2025-03-19", "evaluation_end_exclusive": "2025-03-25"},
+    {"id": "late", "reference_end_exclusive": "2025-03-25", "evaluation_end_exclusive": "2025-04-01"}
+  ],
+  "context_quantiles": [0.25, 0.75],
+  "it_quantiles": [0.3333333333333333, 0.6666666666666666],
+  "sparse_min_samples": 24,
+  "sparse_min_dates": 3,
+  "context_policy": "Thresholds use reference-period input observations only. Show all low/middle/high cells, including empty/sparse cells. Cross-tab with preceding-period IT tertiles. No target/residual filtering and no causal interpretation.",
+  "time_policy": "Keep 744 original hourly labels; timezone, interval averaging and timestamp alignment unconfirmed. No resampling, interpolation, energy integration or claims of independent hourly samples.",
+  "evaluation_status": "All March 2025 observations have been inspected in earlier studies. Forward chronology prevents direct target leakage but is exploratory, not an untouched confirmatory holdout.",
+  "physical_interpretation": "Current AIDC hydraulic equation P_pump = g*H*Q/(eta*cp*deltaT) implies proportionality to cooling heat only under fixed H, eta and deltaT. TUD IT power is an imperfect proxy for loop cooling heat; failure here does not refute the hydraulic identity.",
+  "references": [
+    {"number": 46, "title": "DC Pro v3.0 Calculation Reference Manual", "use": "Current literature AIDC engineering inputs; not transplanted into TUD"},
+    {"number": 50, "title": "EnergyPlus 25.2 Input Output Reference - Group Pumps", "url": "https://bigladdersoftware.com/epx/docs/25-2/input-output-reference/group-pumps.html", "use": "Hydraulic power and control/part-load distinctions; no coefficient fit in this audit"}
+  ],
+  "protected_paths": [
+    "configs/pcc_cooling_literature_v1.json",
+    "configs/pcc_cooling_tes_candidate_v1.json",
+    "src/aidc/facility/cooling_literature.py",
+    "src/aidc/facility/pcc_cooling_tes.py",
+    "outputs/cooling_literature_v1",
+    "outputs/pcc_cooling_tes_candidate_v1/internal_profiles.npz",
+    "outputs/pcc_cooling_tes_candidate_v1/internal_columns.json"
+  ],
+  "no_active_model_change": true,
+  "no_grid_rerun": true
+}

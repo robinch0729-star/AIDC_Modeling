@@ -1,0 +1,14 @@
+{
+  "upstream_limit_mva": 32,
+  "effective_external_billing_floor_mw": 28,
+  "demand_rate_krw_per_kw_month": 9810,
+  "discharge_wear_krw_per_kwh": 21,
+  "baseline_dir": "outputs/cooling_billing_peak_wear21_v1/floor_28",
+  "billing_source_dir": "outputs/cooling_billing_peak_wear21_v1",
+  "event_source": "outputs/cooling_flex_wear21_v1/event.json",
+  "physical_cap_csv": "outputs/cooling_storage_boundary_v1/caps/head_32/joint_upper_q/limits_5min.csv",
+  "request_mw": 0.5,
+  "voluntary_reward_krw_per_kwh": 30,
+  "time_limit_s": 180,
+  "scope": "Same historical event, not reselected as the new minimum-headroom hour. Perfect foresight including advance preparation and recovery. Monthly basic charge counted once plus five-day energy/wear; no claim of full-month invoice savings. Fixed baseline not re-estimated by participant; credit firm q in all 12 bins only. No export or IT curtailment."
+}
